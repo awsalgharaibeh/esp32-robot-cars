@@ -26,4 +26,31 @@ flowchart LR
 ## Setup
 1. Install Arduino-ESP32 core **2.x** (the sketches use `ledcSetup` / `ledcAttachPin`).
 2. Blynk car: install the Blynk library, then set your token, Wi-Fi name and password.
-3. ESP-NOW: set `broadcastAddress` in the remote to your car's MAC address.
+3. ESP-NOW: the remote broadcasts by default; set `broadcastAddress` to your car's MAC address to pair them.
+
+## Parts
+| Part | Blynk car | ESP-NOW car |
+|---|---|---|
+| ESP32 development board | 1 | 2 |
+| Dual H-bridge motor driver | 1 | 1 |
+| DC gear motors | 2 | 2 |
+| Push button | | 1 |
+
+## How the ESP-NOW pair works
+```mermaid
+sequenceDiagram
+  participant R as Remote ESP32
+  participant C as Car ESP32
+  loop every 200 ms
+    R->>C: command (1 = button pressed, 0 = released)
+    C->>C: drive forward or stop
+  end
+```
+
+## Ideas to extend
+- Add more buttons or a joystick for turning
+- Stop the car if no message arrives for half a second
+
+---
+
+**Aws Gharaibeh** · Mechatronics engineering student · [All my projects](https://github.com/awsalgharaibeh) · [LinkedIn](https://www.linkedin.com/in/aws-gharaibeh-ba1755332/) · [Email](mailto:awsalgharaibeh@gmail.com)

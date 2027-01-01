@@ -9,7 +9,7 @@ typedef struct struct_message {
 
 struct_message myData;
 
-uint8_t broadcastAddress[] = {0x6C, 0xC8, 0x40, 0x4F, 0xF0, 0x10};  // عنوان المستقبل (السيارة)
+uint8_t broadcastAddress[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // broadcast; put your car's MAC here to pair
 
 void setup() {
   Serial.begin(115200);
